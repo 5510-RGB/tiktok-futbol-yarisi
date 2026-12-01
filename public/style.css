@@ -1,0 +1,795 @@
+:root {
+  --stage-w: 720px;
+  --stage-h: 1280px;
+  --bg-deep: #050811;
+  --bg-stadium: #0b1325;
+  --panel-bg: rgba(11, 18, 34, 0.86);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --gold: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: #02040a;
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 9:16 720x1280 sahneyi hem OBS'te tam piksel hem tarayıcıda orantılı ortala */
+.viewport-wrapper {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.stage {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform-origin: center center;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 80% 30% at 50% 0%, rgba(56, 189, 248, 0.18), transparent 65%),
+    radial-gradient(ellipse 65% 40% at 50% 100%, rgba(16, 185, 129, 0.12), transparent 70%),
+    linear-gradient(180deg, #070d1d 0%, #0b1428 48%, #060b16 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+/* Statik stadyum projektör atmosferi */
+.stadium-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 4%, rgba(255, 255, 255, 0.14) 0%, transparent 24%),
+    radial-gradient(circle at 88% 4%, rgba(255, 255, 255, 0.14) 0%, transparent 24%);
+  z-index: 0;
+}
+
+/* ============================================================================
+   ÜST ALAN: SKOR TABELASI
+   ============================================================================ */
+.top-header {
+  position: relative;
+  z-index: 2;
+  padding: 16px 16px 12px;
+  background: linear-gradient(180deg, rgba(4, 7, 16, 0.92), rgba(7, 13, 28, 0.78));
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #fecaca;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+.round-pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  font-size: 13px;
+  font-weight: 800;
+  color: #fde68a;
+  letter-spacing: 0.4px;
+}
+
+.sound-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.sound-btn:hover {
+  background: rgba(51, 65, 85, 0.95);
+}
+
+.sound-btn.muted {
+  opacity: 0.65;
+  color: #94a3b8;
+}
+
+.trophy-board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.trophy-card {
+  position: relative;
+  padding: 8px 6px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  overflow: hidden;
+}
+
+.trophy-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--team-primary), var(--team-secondary));
+}
+
+.trophy-team-code {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  margin-top: 2px;
+}
+
+.trophy-count {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* ============================================================================
+   ORTA ALAN: 5 DİKEY KULVARLI YARIŞ PİSTİ
+   ============================================================================ */
+.arena {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 10px;
+  min-height: 0;
+}
+
+.finish-line {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.14);
+}
+
+.checkered-strip {
+  height: 12px;
+  border-radius: 4px;
+  background-image:
+    linear-gradient(45deg, #f8fafc 25%, transparent 25%),
+    linear-gradient(-45deg, #f8fafc 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f8fafc 75%),
+    linear-gradient(-45deg, transparent 75%, #f8fafc 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  background-color: #0f172a;
+}
+
+.finish-label {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+  white-space: nowrap;
+}
+
+.lanes-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  min-height: 0;
+}
+
+.lane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.86) 0%,
+    rgba(11, 19, 36, 0.72) 50%,
+    rgba(15, 23, 42, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 6px 10px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lane.leader {
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: inset 0 0 22px rgba(251, 191, 36, 0.12);
+}
+
+.lane-score-box {
+  text-align: center;
+  margin-bottom: 6px;
+  z-index: 3;
+}
+
+.lane-score {
+  font-size: 20px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.lane-percent {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* Pist alanı: saha çizgileri + GPU translateY ilerleme çubuğu + yarışçı ikonu */
+.track-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 4px 8px 8px;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 10%
+    ),
+    rgba(2, 6, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* İlerleme çubuğu maskesi: sadece transform: translateY() kullanır (sıfır reflow) */
+.track-bar-mask {
+  position: absolute;
+  left: 50%;
+  top: 32px;
+  bottom: 32px;
+  width: 26px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.track-bar-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    0deg,
+    var(--team-primary) 0%,
+    var(--team-secondary) 100%
+  );
+  box-shadow: 0 0 18px var(--team-secondary);
+  transform: translateY(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Yarışçı dairesel arma/kısaltma ikonu */
+.racer-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 32px;
+  bottom: 32px;
+  pointer-events: none;
+}
+
+.racer-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate3d(-50%, 0px, 0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  z-index: 4;
+}
+
+.racer-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  background: radial-gradient(circle at 30% 25%, var(--team-secondary), var(--team-primary) 72%);
+  border: 3px solid var(--team-secondary);
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 0, 0.55),
+    0 0 22px var(--team-secondary),
+    0 8px 18px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.racer-badge.small-text {
+  font-size: 14px;
+}
+
+.racer-badge.pulse {
+  animation: racerPop 0.32s ease-out;
+}
+
+@keyframes racerPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* Kulvar içi uçan puan baloncuğu ve hediye atan profil fotoğrafı katmanı */
+.bubbles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 6;
+}
+
+.score-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(10, 16, 30, 0.92);
+  border: 2px solid var(--team-secondary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+  transform: translate3d(-50%, 0, 0);
+  animation: floatUpBubble 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.score-bubble.gift-bubble {
+  padding: 5px 10px 5px 5px;
+  font-size: 15px;
+  background: linear-gradient(135deg, var(--team-primary), #0f172a);
+  box-shadow: 0 0 16px var(--team-secondary), 0 8px 20px rgba(0, 0, 0, 0.7);
+  animation-duration: 1.75s;
+}
+
+.bubble-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  background: #1e293b;
+  flex-shrink: 0;
+}
+
+@keyframes floatUpBubble {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 10px, 0) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-50%, -26px, 0) scale(1.06);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(-50%, -145px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -195px, 0) scale(0.92);
+  }
+}
+
+/* Kulvar Alt Bilgi: Takım adı + Sabit 1 coin hediye eşleşmesi */
+.lane-footer {
+  text-align: center;
+  z-index: 3;
+}
+
+.lane-team-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lane-gift-tag {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+/* ============================================================================
+   ALT ALAN: NASIL OYNANIR & TEST PANELİ
+   ============================================================================ */
+.bottom-panel {
+  position: relative;
+  z-index: 2;
+  padding: 10px 14px 14px;
+  background: linear-gradient(0deg, rgba(4, 7, 16, 0.96), rgba(8, 14, 29, 0.86));
+  border-top: 1px solid var(--border-subtle);
+}
+
+.how-to-play {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.how-badge {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.how-to-play p {
+  font-size: 13px;
+  line-height: 1.35;
+  color: #e2e8f0;
+}
+
+.how-to-play strong {
+  color: #fde047;
+  letter-spacing: 0.4px;
+}
+
+/* Geliştirici Test Paneli (Sadece TEST_MODE = true iken görünür) */
+.test-panel {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px dashed rgba(251, 191, 36, 0.55);
+}
+
+.test-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.test-panel-header small {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.test-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.test-team-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.test-btn {
+  width: 100%;
+  padding: 7px 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(30, 41, 59, 0.92);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.test-btn:hover {
+  filter: brightness(1.18);
+}
+
+.test-btn:active {
+  transform: scale(0.95);
+}
+
+.test-btn.gift-btn {
+  background: linear-gradient(135deg, var(--team-primary), #1e293b);
+  border-color: var(--team-secondary);
+}
+
+/* ============================================================================
+   TUR SONU ŞAMPİYONLUK EKRANI (5 SANİYE)
+   ============================================================================ */
+.champion-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(15, 23, 42, 0.88),
+    rgba(2, 5, 14, 0.96) 75%
+  );
+  backdrop-filter: blur(8px);
+  animation: fadeInOverlay 0.3s ease-out;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.confetti-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 11px;
+  height: 18px;
+  border-radius: 3px;
+  opacity: 0.95;
+  animation: confettiFall linear forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 1300px, 0) rotate(680deg);
+    opacity: 0;
+  }
+}
+
+.champion-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  padding: 32px 26px 26px;
+  border-radius: 26px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(7, 11, 24, 0.98));
+  border: 3px solid var(--champ-secondary, #fbbf24);
+  box-shadow:
+    0 0 60px var(--champ-primary, rgba(251, 191, 36, 0.45)),
+    0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+.champion-crown {
+  font-size: 62px;
+  line-height: 1;
+  filter: drop-shadow(0 6px 18px rgba(251, 191, 36, 0.55));
+}
+
+.champion-round-tag {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.champion-crest {
+  margin: 18px auto 12px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffffff;
+  background: radial-gradient(
+    circle at 30% 25%,
+    var(--champ-secondary, #fbbf24),
+    var(--champ-primary, #a90432) 72%
+  );
+  border: 4px solid var(--champ-secondary, #fbbf24);
+  box-shadow: 0 0 34px var(--champ-secondary, #fbbf24);
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+}
+
+.champion-team-name {
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 4px 18px var(--champ-primary, rgba(0, 0, 0, 0.8));
+}
+
+.champion-trophy-total {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.mvp-box {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mvp-badge {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.mvp-user {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.mvp-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--champ-secondary, #fbbf24);
+  background: #1e293b;
+}
+
+.mvp-info {
+  text-align: left;
+}
+
+.mvp-name {
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.mvp-points {
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.next-round-bar {
+  margin-top: 22px;
+  height: 8px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.next-round-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--champ-primary, #a90432), var(--champ-secondary, #fbbf24));
+}
+
+.next-round-fill.counting {
+  animation: countdownBar 5s linear forwards;
+}
+
+@keyframes countdownBar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.next-round-hint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.hidden {
+  display: none !important;
+}

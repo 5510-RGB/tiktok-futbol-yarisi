@@ -1,0 +1,14 @@
+{
+  "name": "tiktok-futbol-yaris",
+  "version": "1.0.0",
+  "description": "5 Futbol Takımı TikTok İnteraktif Canlı Yayın Yarış Oyunu (9:16 - 720x1280)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "tiktok-live-connector": "^2.1.0",
+    "ws": "^8.18.0"
+  }
+}

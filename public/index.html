@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok 5 Takım Futbol Yarışı (9:16)</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="viewport-wrapper">
+    <main id="stage" class="stage" aria-label="Futbol Yarışı Sahnesi">
+      <!-- Stadyum Gece Işıkları (Statik GPU Katmanı) -->
+      <div class="stadium-lights" aria-hidden="true"></div>
+
+      <!-- ÜST ALAN: BAŞLIK & TOPLAM KUPA SKOR TABELASI -->
+      <header class="top-header">
+        <div class="header-meta">
+          <div class="live-pill">
+            <span class="live-dot"></span>
+            <span id="mode-badge">CANLI YARIŞ</span>
+          </div>
+          <div class="round-pill">
+            TUR <span id="round-number">1</span> • HEDEF <span id="target-score">3000</span>
+          </div>
+          <button id="sound-toggle" class="sound-btn" type="button" title="Sesi Aç / Kapat">
+            🔊 Ses Açık
+          </button>
+        </div>
+
+        <section id="trophy-board" class="trophy-board" aria-label="Toplam Kupa Skor Tabelası">
+          <!-- JS ile 5 takım kupa kartı oluşturulur -->
+        </section>
+      </header>
+
+      <!-- ORTA ALAN: 5 DİKEY KULVARLI YARIŞ PİSTİ -->
+      <section class="arena" aria-label="5 Kulvarlı Yarış Pisti">
+        <!-- Damalı Bitiş / Kupa Çizgisi -->
+        <div class="finish-line">
+          <div class="checkered-strip"></div>
+          <div class="finish-label">🏆 BİTİŞ / KUPA 🏆</div>
+          <div class="checkered-strip"></div>
+        </div>
+
+        <!-- 5 Eşit Dikey Kulvar -->
+        <div id="lanes-grid" class="lanes-grid">
+          <!-- JS ile 5 kulvar oluşturulur -->
+        </div>
+      </section>
+
+      <!-- ALT ALAN: NASIL OYNANIR & GELİŞTİRİCİ TEST PANELİ -->
+      <footer class="bottom-panel">
+        <div class="how-to-play">
+          <span class="how-badge">NASIL OYNANIR?</span>
+          <p>
+            Takımını seçmek için chate yaz:
+            <strong>GS | FB | BJK | AMED | TS</strong> — Sonra beğeni ve hediyelerle takımını zirveye taşı!
+          </p>
+        </div>
+
+        <section id="test-panel" class="test-panel hidden" aria-label="Geliştirici Test Paneli">
+          <div class="test-panel-header">
+            <span>🧪 TEST MODU PANELİ</span>
+            <small>Yorum (+10) & Hediye (+100) Simülasyonu</small>
+          </div>
+          <div id="test-buttons-grid" class="test-buttons-grid">
+            <!-- JS ile 5 takım için +10 Yorum ve +100 Hediye butonları oluşturulur -->
+          </div>
+        </section>
+      </footer>
+
+      <!-- TUR SONU ŞAMPİYONLUK KUTLAMA EKRANI (5 SANİYE) -->
+      <div id="champion-overlay" class="champion-overlay hidden" role="dialog" aria-live="polite">
+        <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+        <div class="champion-card">
+          <div class="champion-crown">🏆</div>
+          <div class="champion-round-tag" id="champ-round-tag">1. TUR ŞAMPİYONU</div>
+          <div class="champion-crest" id="champ-crest">GS</div>
+          <h1 class="champion-team-name" id="champ-team-name">GALATASARAY</h1>
+          <div class="champion-trophy-total" id="champ-trophy-total">Toplam Kupa: 1</div>
+
+          <div class="mvp-box">
+            <div class="mvp-badge">⭐ TURUN MVP DESTEKÇİSİ</div>
+            <div class="mvp-user">
+              <img id="mvp-avatar" class="mvp-avatar" src="" alt="MVP Profil Fotoğrafı" />
+              <div class="mvp-info">
+                <div id="mvp-name" class="mvp-name">Taraftar</div>
+                <div id="mvp-points" class="mvp-points">+0 Puan Katkı</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="next-round-bar">
+            <div id="next-round-fill" class="next-round-fill"></div>
+          </div>
+          <div class="next-round-hint">Yeni tur 5 saniye içinde başlıyor...</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/game.js"></script>
+</body>
+</html>
